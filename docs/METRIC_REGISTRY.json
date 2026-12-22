@@ -1,0 +1,310 @@
+[
+  {
+    "key": "feature_response",
+    "zh": "表征响应",
+    "en": "Feature response",
+    "api": "fabric.analysis.paired",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "neighbor_response",
+    "zh": "邻域波及",
+    "en": "Neighbor response",
+    "api": "fabric.analysis.paired",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "theoretical_support",
+    "zh": "理论支持范围",
+    "en": "Theoretical support",
+    "api": "fabric.analysis.field",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "effective_support",
+    "zh": "实测影响范围",
+    "en": "Effective radius",
+    "api": "fabric.analysis.radius",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "quantization_mse",
+    "zh": "正常量化MSE",
+    "en": "Quantization error",
+    "api": "fabric.analysis.match",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "capacity_improvement",
+    "zh": "跨容量相邻改善",
+    "en": "Capacity improvement",
+    "api": "fabric.analysis.improvement",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "lloyd_improvement",
+    "zh": "跨迭代相邻改善",
+    "en": "Lloyd improvement",
+    "api": "fabric.analysis.improvement",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "occupancy",
+    "zh": "码本占用",
+    "en": "Occupancy",
+    "api": "fabric.analysis.support",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "entropy_effective_k",
+    "zh": "占用熵有效中心数",
+    "en": "Effective centers",
+    "api": "fabric.analysis.support",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "cross_image_support",
+    "zh": "跨图支持",
+    "en": "Cross-image support",
+    "api": "fabric.analysis.support",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "in_image_support",
+    "zh": "图内支持",
+    "en": "Within-image support",
+    "api": "fabric.analysis.support",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "locked_residual",
+    "zh": "锁码残差",
+    "en": "Locked residual",
+    "api": "fabric.analysis.paired",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "switch_rate",
+    "zh": "换码率",
+    "en": "Switch rate",
+    "api": "fabric.analysis.paired",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "escape_drop",
+    "zh": "换码残差下降",
+    "en": "Absorbed residual",
+    "api": "fabric.analysis.paired",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "cv",
+    "zh": "变异系数",
+    "en": "Coefficient of variation",
+    "api": "fabric.analysis.tails",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "tail_ratio",
+    "zh": "正常高尾比",
+    "en": "Upper tail ratio",
+    "api": "fabric.analysis.tails",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "covariance_parts",
+    "zh": "平方残差方差分解",
+    "en": "Variance decomposition",
+    "api": "fabric.analysis.channels",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "participation_ratio",
+    "zh": "协方差参与率",
+    "en": "Participation ratio",
+    "api": "fabric.analysis.channels",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "quantile_gap",
+    "zh": "异常低尾与正常高尾间隔",
+    "en": "Quantile gap",
+    "api": "fabric.analysis.tails",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "image_auroc",
+    "zh": "图像AUROC",
+    "en": "Image AUROC",
+    "api": "fabric.metrics.evaluate",
+    "guide": "detection.md"
+  },
+  {
+    "key": "pixel_auroc",
+    "zh": "池化像素AUROC",
+    "en": "Pixel AUROC",
+    "api": "fabric.metrics.pixels",
+    "guide": "detection.md"
+  },
+  {
+    "key": "average_precision",
+    "zh": "图像/像素AP",
+    "en": "Average precision",
+    "api": "fabric.metrics.curve",
+    "guide": "detection.md"
+  },
+  {
+    "key": "aupro",
+    "zh": "AUPRO30/05",
+    "en": "Region overlap integral",
+    "api": "fabric.metrics.pixels",
+    "guide": "detection.md"
+  },
+  {
+    "key": "image_fpr",
+    "zh": "正常图像误报率",
+    "en": "Image false alarm rate",
+    "api": "fabric.metrics.evaluate",
+    "guide": "detection.md"
+  },
+  {
+    "key": "image_recall",
+    "zh": "瑕疵图像召回",
+    "en": "Image recall",
+    "api": "fabric.metrics.evaluate",
+    "guide": "detection.md"
+  },
+  {
+    "key": "normal_pixel_fpr",
+    "zh": "正常图像像素误报率",
+    "en": "Normal pixel false alarms",
+    "api": "fabric.metrics.evaluate",
+    "guide": "detection.md"
+  },
+  {
+    "key": "defect_background_fpr",
+    "zh": "瑕疵图背景误报率",
+    "en": "Defect image background alarms",
+    "api": "fabric.metrics.evaluate",
+    "guide": "detection.md"
+  },
+  {
+    "key": "pixel_recall",
+    "zh": "瑕疵像素召回",
+    "en": "Pixel recall",
+    "api": "fabric.metrics.evaluate",
+    "guide": "detection.md"
+  },
+  {
+    "key": "paired_regions",
+    "zh": "同区域覆盖得失",
+    "en": "Paired coverage",
+    "api": "fabric.analysis.coverage",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "reference_reduction",
+    "zh": "查询残差总量降幅",
+    "en": "Reference reduction",
+    "api": "fabric.analysis.reduction",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "interaction_gain",
+    "zh": "两因素增量差",
+    "en": "Interaction contrast",
+    "api": "fabric.analysis.interaction",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "compute_cost",
+    "zh": "建模/检测成本",
+    "en": "Computational cost",
+    "api": "fabric.analysis.cost",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "fpr90",
+    "zh": "九成召回误报率",
+    "en": "FPR at 90% recall",
+    "api": "fabric.metrics.curve",
+    "guide": "detection.md"
+  },
+  {
+    "key": "fpr95",
+    "zh": "九成五召回误报率",
+    "en": "FPR at 95% recall",
+    "api": "fabric.metrics.curve",
+    "guide": "detection.md"
+  },
+  {
+    "key": "tpr001",
+    "zh": "千分之一误报召回",
+    "en": "TPR at 0.1% FPR",
+    "api": "fabric.metrics.curve",
+    "guide": "detection.md"
+  },
+  {
+    "key": "tpr01",
+    "zh": "百分之一误报召回",
+    "en": "TPR at 1% FPR",
+    "api": "fabric.metrics.curve",
+    "guide": "detection.md"
+  },
+  {
+    "key": "tpr05",
+    "zh": "百分之五误报召回",
+    "en": "TPR at 5% FPR",
+    "api": "fabric.metrics.curve",
+    "guide": "detection.md"
+  },
+  {
+    "key": "quantiles",
+    "zh": "经验分位数",
+    "en": "Empirical quantiles",
+    "api": "fabric.analysis.quantiles",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "overlap",
+    "zh": "尾部交叠宽度与越界率",
+    "en": "Tail crossing and exceedance",
+    "api": "fabric.analysis.tails",
+    "guide": "analysis.md"
+  },
+  {
+    "key": "size",
+    "zh": "面积分层",
+    "en": "Defect size strata",
+    "api": "fabric.size.by_size",
+    "guide": "detection.md"
+  },
+  {
+    "key": "bootstrap",
+    "zh": "配对置信区间",
+    "en": "Paired confidence interval",
+    "api": "fabric.stats.bootstrap",
+    "guide": "statistics.md"
+  },
+  {
+    "key": "permutation",
+    "zh": "配对置换",
+    "en": "Paired randomization",
+    "api": "fabric.stats.permutation",
+    "guide": "statistics.md"
+  },
+  {
+    "key": "mcnemar",
+    "zh": "配对二分类检验",
+    "en": "Exact McNemar test",
+    "api": "fabric.stats.mcnemar",
+    "guide": "statistics.md"
+  },
+  {
+    "key": "holm",
+    "zh": "多重比较校正",
+    "en": "Holm adjustment",
+    "api": "fabric.stats.holm",
+    "guide": "statistics.md"
+  }
+]

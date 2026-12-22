@@ -28,6 +28,10 @@ Inputs are feature matrices and a bank of the same width. Use a row-aligned Bool
 
 Each row reports the quantile, interpolated threshold, population sizes, strict count, ties and escape rate. q=1 is the sample maximum. For a strict greater-than alarm, miss_rate includes ties and equals the fraction called below in tails. Recall at that operating point equals one minus miss_rate.
 
+本平台 ZJU 协议固定用 N_fit 建库、N_val 提供正常距离，A_eval 仅供冻结评价。用 fabric.verify.check_reference 核对实际入库和参考图记录。保存角色、SHA256、每档阈值和并列数量。
+
+For this ZJU protocol use N_fit to build the bank and N_val to determine distance thresholds. Reserve A_eval for frozen evaluation. Call fabric.verify.check_reference on actual source rows and record roles, hashes, thresholds and ties.
+
 ## 解释 · Interpretation
 
 - 事先固定正常参考集。优先独立正常校准图，避免同一特征入库后自匹配。正常测试图与瑕疵图内背景分别作事后诊断，不用来调参。Freeze the reference in advance. Prefer held-out normal calibration images without self-matches. Keep normal test images and defect-image backgrounds separate for retrospective analysis.

@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from fabric import analysis as a
-from fabric.data import load, select
+from fabric.data import load
 from fabric.metrics import calibrate, curve, pixels, top
 from fabric.size import by_size
 from examples.demo import demo
@@ -65,9 +65,6 @@ class Platform(unittest.TestCase):
         np.testing.assert_allclose(a.score_map(np.ones((2, 2)), (4, 4)), 1)
 
     def test_data(self):
-        self.assertEqual([len(select("examples/manifest.csv", "P14", "N_fit", p))
-                          for p in ("quick", "large", "full")], [1, 3, 3])
-        self.assertEqual(select("examples/manifest.csv", "P14", "A_eval", "quick"), [])
         with TemporaryDirectory() as d:
             Image.new("L", (3, 2), 255).save(Path(d) / "a.png")
             x, m = load(d, dict(image="a.png", mask="a.png"))

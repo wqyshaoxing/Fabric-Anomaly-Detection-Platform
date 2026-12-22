@@ -5,10 +5,13 @@ import numpy as np
 from PIL import Image
 
 
-def select(manifest, fabric, role, profile):
-    with open(manifest, encoding="utf-8-sig") as f:
-        return [r for r in csv.DictReader(f) if r["fabric"] == fabric
-                and r["role"] == role and r[profile] == "1"]
+def select(catalog, mapping, fabric, role):
+    with open(mapping, encoding="utf-8-sig") as f:
+        ids = {r["image_id"]: r for r in csv.DictReader(f)
+               if r["fabric"] == fabric and r["role"] == role}
+    with open(catalog, encoding="utf-8-sig") as f:
+        return [r | ids[r["image_id"]] for r in csv.DictReader(f)
+                if r["fabric"] == fabric and r["image_id"] in ids]
 
 
 def load(root, row):

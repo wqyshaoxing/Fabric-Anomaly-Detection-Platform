@@ -1,70 +1,48 @@
-# 数据与实验规模 · Data and evaluation profiles
+# ZJU-Leaper 数据协议 · Data protocol
 
-## 使用方案草案 · Proposed use
+使用 [ZJU-Leaper](https://nico-zck.github.io/zju-leaper/) 官方 P1–P15。按织物独立抽样。P16–P19 暂不纳入。三档只改变正常训练池的用量，官方 normal.test 和 defect.test 全部保留。defect.train 只登记，不用于拟合、验证或评价。
 
-待讨论。本页不变更任何已冻结的划分。把来源、评价人群和计算规模作为三个独立字段记录。
+Use official patterns P1–P15 only. Sample independently within each fabric. Keep both official test populations intact at every scale. Inventory defect.train for traceability and exclude it from fitting, validation and evaluation.
 
-Draft for discussion. Existing splits remain frozen. Track source, evaluation population and compute profile separately.
+| 方案 · Profile | 正常池比例 · Fraction | 组数 · Groups | 每组模型种子 · Model seeds per group | 每类运行次数 · Runs per class |
+|---|---:|---:|---|---:|
+| 全量验证 full | 100% | 3 | 17, 29, 41 | 9 |
+| 半量验证 half | 50% | 3 | 17, 29, 41 | 9 |
+| 快速迭代 quick | 20% | 3 | 17 | 3 |
 
-| 数据来源 · Source | 拟回答的问题 · Research question | 评价人群 · Population |
-|---|---|---|
-| ZJU-Leaper | 同一方法在不同织物上是否稳定？ Does one method work across fabrics? | 主评价候选为 P1–P15 各类官方完整测试。逐类核查原始清单、掩码语义和可评价性后才能标完整。Candidate primary evaluation uses each official test split after checking manifests, masks and eligibility. |
-| YIFID-1 | 性质是否能在另一数据来源复现？ Do findings replicate on another source? | 另表报告。先核对版本、类别、角色和掩码，SL 与 CL/SP 分列。Evaluate separately after checking release, categories, split and masks. Separate SL from CL/SP. |
+快速迭代允许只用第一组，计一次。半量用于验证初步正信号。全量用于正式对照。单组是三组之一，无需重复执行。各档测试集相同，减少拟合数据不减少测试成本。重复查看测试结果影响盲测声明，不据测试调参。
 
-同一数据源内可以建立辅助视图。HIGH 衡量人工筛选样本上的行为。面积分层衡量细小区域覆盖。全测试像素与瑕疵图内像素分别回答整体定位和图内定位。每种视图保留原图 ID 及母集标识，记录排除数量与理由。重叠视图不相加。复用已经看过的测试集不能称为新盲测。
+Quick mode can use group 1 alone. Reuse it when expanding to all three groups. Half checks promising observations. Full is the main comparison. Test cost stays fixed. Repeated evaluations do not constitute new blind tests. Never tune on test data.
 
-Use auxiliary views within each source. HIGH studies curated examples. Size bins study small regions. Pooled pixels and within-defect-image pixels answer different localization questions. Keep parent IDs, exclusions and reasons. Do not add overlapping counts or claim prior test sets as fresh blind tests.
+## 划分 · Assignment
 
-## 历史示例 · Historical examples
+组 1/2/3 的划分种子分别为 101/202/303，与模型种子分开。按原图字符串 ID 保留前导零，按 SHA256(seed/fabric/image_id) 字节序升序排列官方 normal.train。取前 n 张，n 为原数量乘比例后四舍五入。随机排序前缀实现均匀无放回抽样。同一组的三个规模嵌套，不同组可交叠。
 
-以下数量仅属于特定清单，不定义今后抽样规模或数据集总量。These counts describe past manifests only.
+Split seeds 101/202/303 are independent of model seeds. Sort normal.train by SHA256 of the UTF-8 string seed/fabric/image_id, preserving ID leading zeros. Select the first n rows, rounding half up. This implements uniform sampling without replacement by pseudorandom ranking. Scales nest within a group. Groups may overlap.
 
-| 历史视图 · Past view | 正常图 / 瑕疵图 · Normal / defective | 复用限制 · Reuse limit |
-|---|---|---|
-| P1 HIGH | 905 / 232 | 人工筛选瑕疵。Curated positives. |
-| P14 官方测试 · Official test | 1274 / 418 | 核对原图 ID 与掩码。Match source IDs and masks. |
-| P15 官方测试 · Official test | 1178 / 353 | 另列对应版本。Record the release separately. |
-| YIFID-1 SL1/8/9/10/11/13/16 | 依清单 · Manifest specific | 自定义 seed 43，历史距离精度偏差未验收。Custom seed 43 with unresolved historical precision discrepancies. |
+从 1 起的随机排名中，第 3、8、13……张进入验证，其余已选图进入训练，验证数为最接近 n/5 的整数。增大规模时已有训练图不会转入验证。验证图可按协议校准，复用必须注明，没有额外扣出校准集。
 
-## 清单接口 · Manifest interface
+One-based random ranks 3, 8, 13, … enter validation. The rest of the selected prefix trains the model. This rounds validation to the nearest fifth while preserving roles across nested prefixes. Disclose validation reuse for calibration. No additional calibration split is reserved.
 
-按授权从发布方取得原图，在本地生成 [CSV](../examples/manifest.csv)。模板路径为虚构示例。每个数据版本单独一份，保存相对路径、原图 ID、角色、各规模成员标记。另存原图及掩码 SHA256、采集组、划分种子、清单哈希与预处理参数。按原图及采集组分割后再裁切。
+## 映射 · Mapping
 
-Obtain licensed data from its publisher. The CSV uses illustrative paths. Use one manifest per dataset release with relative paths, original IDs, roles and membership flags. Record image and mask SHA256, acquisition groups, split seed, manifest hash and transforms. Split by source and group before cropping.
+[执行入口 · Agent contract](../AGENTS.md) · [实现 · Code](../fabric/splits.py) · [虚构最小清单 · Synthetic CSV](../examples/manifest.csv)
 
-```python
-from fabric.data import select, load
+| 文件 · File | 键与内容 · Keys and content |
+|---|---|
+| catalog.csv | fabric + image_id 为主键。source、图像与掩码相对路径、文件与官方划分 SHA256。Source roles, relative paths and file and split hashes. |
+| maps/{profile}_{group}.csv | 每张原图一行。官方角色、随机排名、目标角色、规模、组号、划分种子。One row per original, including source, rank, assigned role, profile, group and split seed. |
+| maps/counts.csv | 各类各组角色数量。Role counts by fabric and group. |
+| maps/jobs.csv | 运行组合、模型种子、映射文件、映射及总表哈希。Model seeds, mapping names and SHA256 fingerprints. |
 
-rows = select("examples/manifest.csv", "P14", "N_fit", "quick")
-image, mask = load("data", rows[0])  # Requires local files / 需要本地数据
-```
+N_fit 训练，N_val 验证，N_eval 正常测试，A_eval 瑕疵测试，unused 未抽中，excluded 官方瑕疵训练图。映射直接关联总表。以字符串读取 image_id，模型种子不得改变映射。
 
-select(manifest, fabric, role, profile) 按 CSV 原序返回字典列表。load(root, row) 返回 H×W×3 uint8 RGB 与 H×W bool。mask 空路径为正常，单通道非零为瑕疵。须预先对齐，标签重采样使用最近邻。
+N_fit trains, N_val validates, N_eval and A_eval test normal and defective images. Unselected normal training images are unused. Official defective training images are excluded. Join with the catalog using string IDs. Model seeds never affect assignment.
 
-select returns row dictionaries in file order. load returns uint8 RGB and a Boolean mask. Blank mask paths denote normal images. Supply aligned grayscale masks with nonzero defects. Resize masks with nearest-neighbor interpolation.
+catalog(root, output) 读取本地官方目录，生成原始清单。build(catalog, output) 生成九张映射和两张索引。select(catalog, mapping, fabric, role) 返回已关联字典列表。load(root, row) 返回 RGB uint8 图与非零为真的布尔掩码，正常图掩码全假。
 
-## 计算规模草案 · Proposed compute profiles
+catalog reads the official local directory. build writes nine maps and two indexes. select returns joined row dictionaries. load returns RGB uint8 images and Boolean nonzero masks, empty for normal images. v0.1 profile flags are retired. The example demonstrates schema only and omits real hashes.
 
-以下为可修改的首版模板。函数仅读取冻结标记，不随机重抽，不改历史协议。
+正式运行先调用 fabric.verify.verify(catalog, maps)，再以 check_masks(scores, masks, rows) 核对测试次序对应的掩码、角色和形状。禁止优化模式。样例 CSV 只用于演示，不能通过正式全量核查。
 
-These are editable planning defaults. Selection reads frozen flags without resampling or changing past protocols.
-
-| profile | 正常拟合与开发 · Normal fit and development | 评价 · Evaluation |
-|---|---|---|
-| quick 快速探索 | P1、P14、P15 各取约 20% 正常拟合与开发图，种子 17。About 20% of normal fit and development images per pilot class, seed 17. | 只看正常侧诊断，不能估计真实逃逸率。Normal diagnostics only. Real escape rate is unavailable. |
-| large 大样本验证 | P1、P14、P15 正常拟合与开发池全用，种子 17。Full fit and development pools for the pilot classes, seed 17. | 方法冻结后逐类完整测试，不用来调参。Full pilot tests after method freeze, without tuning. |
-| full 全量验证 | 所有声明类别与可用正常池，17/29/41 按协议分别拟合。All declared classes, separate approved seeds. | 全部冻结正常与瑕疵测试，逐类逐种子。All frozen tests per class and seed. |
-
-在每个角色及类别内用固定排序和固定种子保存嵌套成员。记录原图、网格、采样池、校准和测试的实际数量。全图拟合池仍可能限定 65536 个网格。只减少预测头样本和缩减码本拟合池是不同实验。
-
-Freeze nested selections per role and fabric using stable ordering and a fixed seed. Record actual counts for images, grids, sampled features, calibration and tests. Full image coverage may still use a 65,536-grid reservoir. Reducing head training and reducing codebook training are distinct interventions.
-
-N_fit 拟合原型，N_val 决定正常容量与参数，cal0 可估计评分权重，cal1 可独立校准，N_eval 与 A_eval 仅作冻结测试。历史若复用 N_val 校准须标明。模型比较共享 ID。不得用测试选参数。
-
-N_fit fits prototypes. N_val selects capacity on normals. cal0 can estimate weights and cal1 can calibrate independently. N_eval and A_eval are frozen tests. Disclose validation reuse. Match IDs across models. Never tune on the test set.
-
-## 逃逸率的样本角色 · Populations for escape rate
-
-正常阈值由独立正常校准图给出。N_eval 估计跨图误报，A_eval 标注内统计逃逸，标注外另报背景误报。若用正常测试图最大值作描述性参照，须另标为事后统计。所有方法同一图像、同一标注范围，各自用同一校准清单计算本方法阈值。没有独立校准集时披露复用情况。
-
-Use held-out normal calibration images for thresholds. N_eval measures false alarms, annotated A_eval positions measure escape and unmarked positions measure background false alarms. Label test-derived maxima as retrospective. Share image IDs, masks and calibration membership across methods while computing method-specific thresholds. Disclose reused calibration sets.
+Before a study, run fabric.verify.verify(catalog, maps) and then check_masks(scores, masks, rows) on test rows aligned by ID. Use Python without optimization. The minimal example CSV is intentionally insufficient for full verification.

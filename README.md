@@ -14,6 +14,8 @@ Compare encoders, prototype banks and scoring rules from normal calibration maps
 | 差异有多大、多可靠？ How large and uncertain are paired differences? | [统计推断 · Inference](docs/statistics.md) | [stats](fabric/stats.py) · [example](examples/compare.py) |
 | 按标识查定义 · Lookup by key | [双语指标目录 · Metric registry](docs/METRIC_REGISTRY.json) | [tests](tests/) |
 
+[智能体执行协议 · Agent contract](AGENTS.md) · [ZJU-Leaper P1–P15 划分 · Split generator](fabric/splits.py)
+
 ## 快速运行 · Quick start
 
 Python 3.10+，在仓库根目录运行。演示使用合成数组，无需下载数据。

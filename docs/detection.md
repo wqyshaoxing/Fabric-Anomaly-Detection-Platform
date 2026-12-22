@@ -15,9 +15,9 @@ Use final scores for one fabric, seed, model and pipeline with both normal and d
 
 ## 排序与误报预算 · Ranking and operating budgets
 
-图像每图一个分数。像素全体合并，正例为瑕疵，负例同时含正常图与瑕疵图背景。HIGH 图内专用评价须另标。
+图像每图一个分数。像素全体合并，正例为瑕疵，负例同时含正常图与瑕疵图背景。仅瑕疵图内评价须另标。
 
-Use one score per image. Pool pixels globally. Negatives include normal images and unmarked background in defective images. Label HIGH-only analyses separately.
+Use one score per image. Pool pixels globally. Negatives include normal images and unmarked background in defective images. Label defect-only analyses separately.
 
 | 键 · Key | 定义与用途 · Definition and use | 限制 · Limit |
 |---|---|---|

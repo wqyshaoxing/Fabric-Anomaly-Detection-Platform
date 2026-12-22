@@ -1,9 +1,9 @@
 fabric,image_id,image,mask,role,quick,large,full
 P14,train01,P14/train/01.png,,N_fit,1,1,1
 P14,train02,P14/train/02.png,,N_fit,0,1,1
-P14,train03,P14/train/03.png,,N_fit,0,0,1
+P14,train03,P14/train/03.png,,N_fit,0,1,1
 P14,val01,P14/val/01.png,,N_val,1,1,1
 P14,cal01,P14/cal/01.png,,cal0,1,1,1
 P14,cal02,P14/cal/02.png,,cal1,1,1,1
-P14,n01,P14/normal/01.png,,N_eval,1,1,1
-P14,a01,P14/defect/01.png,P14/mask/01.png,A_eval,1,1,1
+P14,n01,P14/normal/01.png,,N_eval,0,1,1
+P14,a01,P14/defect/01.png,P14/mask/01.png,A_eval,0,1,1

@@ -66,7 +66,8 @@ class Platform(unittest.TestCase):
 
     def test_data(self):
         self.assertEqual([len(select("examples/manifest.csv", "P14", "N_fit", p))
-                          for p in ("quick", "large", "full")], [1, 2, 3])
+                          for p in ("quick", "large", "full")], [1, 3, 3])
+        self.assertEqual(select("examples/manifest.csv", "P14", "A_eval", "quick"), [])
         with TemporaryDirectory() as d:
             Image.new("L", (3, 2), 255).save(Path(d) / "a.png")
             x, m = load(d, dict(image="a.png", mask="a.png"))

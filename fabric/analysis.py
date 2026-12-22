@@ -16,6 +16,18 @@ def match(features, centers):
     return d.argmin(1), d.min(1)
 
 
+def escape(normal, defect, levels=(.95, .99, .999, 1.)):
+    rows = []
+    for q, threshold in zip(levels, np.quantile(normal, levels)):
+        below = np.count_nonzero(defect < threshold)
+        ties = np.count_nonzero(defect == threshold)
+        rows.append(dict(q=q, threshold=threshold, normal_count=normal.size,
+                         defect_count=defect.size, below=below, ties=ties,
+                         escape_rate=below / defect.size,
+                         miss_rate=(below + ties) / defect.size))
+    return rows
+
+
 def paired(clean, changed, centers):
     old, base = match(clean, centers)
     new, free = match(changed, centers)

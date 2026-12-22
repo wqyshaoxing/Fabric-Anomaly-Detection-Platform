@@ -12,11 +12,15 @@ Use NumPy arrays. Keep feature space, spatial scope and data role explicit for e
 - score_map(grid, size=(512,512), sigma=8) → 二维网格双线性放大、反射边界高斯平滑后的浮点图。Bilinear resizing plus Gaussian smoothing with reflected boundaries. 与其他后端比较前核对边界及数值。Verify kernel and boundary conventions across backends.
 - improvement(loss) → 相邻相对下降 (前值−后值)/前值。按容量和按迭代分别传入，不合并。Adjacent relative decreases. Separate capacity and iteration curves. Negative means deterioration. 负值表示退化，正常收敛不等于测试最优。
 
-## 原型支持与逃逸 · Support and reassignment
+## 原型支持与配对诊断 · Support and paired diagnostics
 
 support(ids,k) 接受按图排列的整数码字，范围 0 到 k−1。count 为每码字格数，empty 为空码率，effective_k 为 exp(−Σp log p)，p 是占用比例。images 为支持图数，per_image 为 N×K 格数。大量格可能来自同一张图。跨图支持只作诊断。
 
 Supply integer assignments grouped by image. Outputs are counts, empty fraction, occupancy perplexity, distinct supporting images per center and per-image counts. Many hits may come from one image. Support alone does not validate an early-stop rule.
+
+真实瑕疵的[异常逃逸率](escape.md)直接用正常和瑕疵距离计算。旧目录键 escape_drop 现称 reassignment_drop，仅用于配对干预。
+
+Use [escape rate](escape.md) on observed normal and defective distances. The old registry key escape_drop is now reassignment_drop, reserved for paired interventions.
 
 paired(clean,changed,centers) 需要同位置干净与扰动特征 G×D。response 是特征改变量平方均值，在实际目标和未修改邻居分别统计。base 为原量化误差，locked 固定原码字，free 重新匹配，switched 的均值是换码率，drop = locked − free ≥ 0。
 

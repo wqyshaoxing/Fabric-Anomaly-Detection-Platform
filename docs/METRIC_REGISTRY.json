@@ -91,11 +91,18 @@
     "guide": "analysis.md"
   },
   {
-    "key": "escape_drop",
-    "zh": "换码残差下降",
-    "en": "Absorbed residual",
+    "key": "reassignment_drop",
+    "zh": "配对重匹配残差下降",
+    "en": "Paired reassignment residual decrease",
     "api": "fabric.analysis.paired",
     "guide": "analysis.md"
+  },
+  {
+    "key": "escape_rate",
+    "zh": "异常逃逸率",
+    "en": "Anomaly escape rate",
+    "api": "fabric.analysis.escape",
+    "guide": "escape.md"
   },
   {
     "key": "cv",

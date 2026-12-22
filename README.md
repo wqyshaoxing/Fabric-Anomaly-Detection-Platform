@@ -10,6 +10,7 @@ Compare encoders, prototype banks and scoring rules from normal calibration maps
 | 如何管理数据与验证规模？ How are datasets and study sizes defined? | [数据与协议 · Data](docs/data.md) | [data](fabric/data.py) |
 | 排序、低误报与小瑕疵定位如何量化？ How do we assess ranking, low false alarms and small defects? | [检测指标 · Detection](docs/detection.md) | [metrics](fabric/metrics.py) · [size](fabric/size.py) |
 | 特征、量化与分数尾部如何联系？ How do representations, quantization and score tails interact? | [机制与接口 · Diagnostics](docs/analysis.md) | [analysis](fabric/analysis.py) |
+| 多少真实瑕疵落在正常距离阈值以下？ What fraction of defects fall below normal distance thresholds? | [异常逃逸率 · Escape rate](docs/escape.md) | [escape](fabric/analysis.py) |
 | 差异有多大、多可靠？ How large and uncertain are paired differences? | [统计推断 · Inference](docs/statistics.md) | [stats](fabric/stats.py) · [example](examples/compare.py) |
 | 按标识查定义 · Lookup by key | [双语指标目录 · Metric registry](docs/METRIC_REGISTRY.json) | [tests](tests/) |
 

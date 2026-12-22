@@ -1,4 +1,6 @@
-# 首版范围 · Release scope
+# 平台范围 · Release scope
+
+v0.2.0 新增[真实瑕疵逃逸率](escape.md)，原配对诊断独立保留。Adds the [observed defect escape rate](escape.md) separately from paired diagnostics.
 
 v0.1.0 提供 NumPy、SciPy 和 Pillow 参考实现。真实数据需用户自行合法取得。演示与测试仅用合成数据。
 
